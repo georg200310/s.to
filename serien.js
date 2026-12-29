@@ -1,10 +1,185 @@
 // ==UserScript==
 // @name         SerienStream AutoSkip – IntroDB + TheIntroDB + AniSkip
 // @namespace    local.serienstream.autoskip
-// @version      3.9.5
-// @description  4 Datenbanken, 6 Kategorien, Smart-Start ab 0:00, Verlauf & Gesehen-Status mit Fortschrittsbalken, lokaler Cache & Quellen-Vergleich.
-// @match        https://*/*
-// @match        http://*/*
+// @version      3.9.7
+// @description  Aktiv auf s.to / serienstream.*, bekannten Hostern & Embed-Player-Mirrors: 4 Datenbanken, 6 Kategorien, Verlauf & Gesehen-Status.
+// @match        *://s.to/*
+// @match        *://*.s.to/*
+// @match        *://serienstream.to/*
+// @match        *://*.serienstream.to/*
+// @match        *://serienstream.cx/*
+// @match        *://*.serienstream.cx/*
+// @match        *://serienstream.sx/*
+// @match        *://*.serienstream.sx/*
+// @match        *://voe.sx/*
+// @match        *://*.voe.sx/*
+// @match        *://voe-unblock.com/*
+// @match        *://*.voe-unblock.com/*
+// @match        *://voeunblock.com/*
+// @match        *://*.voeunblock.com/*
+// @match        *://voeunblk.com/*
+// @match        *://*.voeunblk.com/*
+// @match        *://voe.bar/*
+// @match        *://*.voe.bar/*
+// @match        *://voe.vin/*
+// @match        *://*.voe.vin/*
+// @match        *://vidoza.net/*
+// @match        *://*.vidoza.net/*
+// @match        *://vidoza.org/*
+// @match        *://*.vidoza.org/*
+// @match        *://vidoza.co/*
+// @match        *://*.vidoza.co/*
+// @match        *://videzz.net/*
+// @match        *://*.videzz.net/*
+// @match        *://vidmoly.net/*
+// @match        *://*.vidmoly.net/*
+// @match        *://vidmoly.me/*
+// @match        *://*.vidmoly.me/*
+// @match        *://vidmoly.to/*
+// @match        *://*.vidmoly.to/*
+// @match        *://vidmoly.biz/*
+// @match        *://*.vidmoly.biz/*
+// @match        *://filemoon.sx/*
+// @match        *://*.filemoon.sx/*
+// @match        *://filemoon.to/*
+// @match        *://*.filemoon.to/*
+// @match        *://filemoon.in/*
+// @match        *://*.filemoon.in/*
+// @match        *://filemoon.wf/*
+// @match        *://*.filemoon.wf/*
+// @match        *://filemoon.nl/*
+// @match        *://*.filemoon.nl/*
+// @match        *://moonmov.pro/*
+// @match        *://*.moonmov.pro/*
+// @match        *://bysezejataos.com/*
+// @match        *://*.bysezejataos.com/*
+// @match        *://doodstream.com/*
+// @match        *://*.doodstream.com/*
+// @match        *://dood.watch/*
+// @match        *://*.dood.watch/*
+// @match        *://dood.to/*
+// @match        *://*.dood.to/*
+// @match        *://dood.li/*
+// @match        *://*.dood.li/*
+// @match        *://dood.wf/*
+// @match        *://*.dood.wf/*
+// @match        *://dood.yt/*
+// @match        *://*.dood.yt/*
+// @match        *://dood.so/*
+// @match        *://*.dood.so/*
+// @match        *://dood.pm/*
+// @match        *://*.dood.pm/*
+// @match        *://dood.la/*
+// @match        *://*.dood.la/*
+// @match        *://dood.ws/*
+// @match        *://*.dood.ws/*
+// @match        *://dood.sh/*
+// @match        *://*.dood.sh/*
+// @match        *://d0000d.com/*
+// @match        *://*.d0000d.com/*
+// @match        *://d000d.com/*
+// @match        *://*.d000d.com/*
+// @match        *://ds2play.com/*
+// @match        *://*.ds2play.com/*
+// @match        *://doods.pro/*
+// @match        *://*.doods.pro/*
+// @match        *://luluvdo.com/*
+// @match        *://*.luluvdo.com/*
+// @match        *://lulustream.com/*
+// @match        *://*.lulustream.com/*
+// @match        *://luluvid.com/*
+// @match        *://*.luluvid.com/*
+// @match        *://streamtape.com/*
+// @match        *://*.streamtape.com/*
+// @match        *://streamtape.to/*
+// @match        *://*.streamtape.to/*
+// @match        *://streamtape.net/*
+// @match        *://*.streamtape.net/*
+// @match        *://streamtape.xyz/*
+// @match        *://*.streamtape.xyz/*
+// @match        *://stape.fun/*
+// @match        *://*.stape.fun/*
+// @match        *://strtape.cloud/*
+// @match        *://*.strtape.cloud/*
+// @match        *://streamta.pe/*
+// @match        *://*.streamta.pe/*
+// @match        *://mixdrop.co/*
+// @match        *://*.mixdrop.co/*
+// @match        *://mixdrop.to/*
+// @match        *://*.mixdrop.to/*
+// @match        *://mixdrop.sx/*
+// @match        *://*.mixdrop.sx/*
+// @match        *://mixdrop.bz/*
+// @match        *://*.mixdrop.bz/*
+// @match        *://mixdrop.ag/*
+// @match        *://*.mixdrop.ag/*
+// @match        *://mixdrop.ch/*
+// @match        *://*.mixdrop.ch/*
+// @match        *://upstream.to/*
+// @match        *://*.upstream.to/*
+// @match        *://speedfiles.net/*
+// @match        *://*.speedfiles.net/*
+// @match        *://bigwarp.io/*
+// @match        *://*.bigwarp.io/*
+// @match        *://bigwarp.pro/*
+// @match        *://*.bigwarp.pro/*
+// @match        *://gxplayer.xyz/*
+// @match        *://*.gxplayer.xyz/*
+// @match        *://goodstream.one/*
+// @match        *://*.goodstream.one/*
+// @match        *://netu.tv/*
+// @match        *://*.netu.tv/*
+// @match        *://hqq.tv/*
+// @match        *://*.hqq.tv/*
+// @match        *://waaw.to/*
+// @match        *://*.waaw.to/*
+// @match        *://mp4upload.com/*
+// @match        *://*.mp4upload.com/*
+// @match        *://supervideo.tv/*
+// @match        *://*.supervideo.tv/*
+// @match        *://supervideo.cc/*
+// @match        *://*.supervideo.cc/*
+// @match        *://sendvid.com/*
+// @match        *://*.sendvid.com/*
+// @match        *://vudeo.io/*
+// @match        *://*.vudeo.io/*
+// @match        *://vudeo.net/*
+// @match        *://*.vudeo.net/*
+// @match        *://vudeo.co/*
+// @match        *://*.vudeo.co/*
+// @match        *://dropload.io/*
+// @match        *://*.dropload.io/*
+// @match        *://vidhide.com/*
+// @match        *://*.vidhide.com/*
+// @match        *://vidhide.pro/*
+// @match        *://*.vidhide.pro/*
+// @match        *://vidhide.vip/*
+// @match        *://*.vidhide.vip/*
+// @match        *://vidhide.pre/*
+// @match        *://*.vidhide.pre/*
+// @match        *://myvidplay.com/*
+// @match        *://*.myvidplay.com/*
+// @match        *://do7go.com/*
+// @match        *://*.do7go.com/*
+// @match        *://d0o0d.com/*
+// @match        *://*.d0o0d.com/*
+// @match        *://doodster.com/*
+// @match        *://*.doodster.com/*
+// @match        *://d-s.io/*
+// @match        *://*.d-s.io/*
+// @match        *://kerapoxy.cc/*
+// @match        *://*.kerapoxy.cc/*
+// @match        *://bysebuho.com/*
+// @match        *://*.bysebuho.com/*
+// @match        *://f16px.com/*
+// @match        *://*.f16px.com/*
+// @match        *://voe-network.net/*
+// @match        *://*.voe-network.net/*
+// @match        *://*/e/*
+// @match        *://*/embed/*
+// @match        *://*/embed-*
+// @match        *://*/v/*
+// @match        *://*/player/*
 // @exclude      *://google.com/*
 // @exclude      *://*.google.com/*
 // @exclude      *://google.de/*
@@ -14,48 +189,28 @@
 // @exclude      *://google.ch/*
 // @exclude      *://*.google.ch/*
 // @exclude      *://*.google.co.uk/*
-// @exclude      *://*.google.fr/*
-// @exclude      *://*.google.es/*
-// @exclude      *://*.google.it/*
-// @exclude      *://*.google.nl/*
-// @exclude      *://*.google.pl/*
 // @exclude      *://*.gstatic.com/*
 // @exclude      *://*.googleapis.com/*
-// @exclude      *://*.googleusercontent.com/*
 // @exclude      *://*.youtube.com/*
 // @exclude      *://*.youtube-nocookie.com/*
 // @exclude      *://youtu.be/*
 // @exclude      *://*.bing.com/*
 // @exclude      *://*.duckduckgo.com/*
-// @exclude      *://*.yahoo.com/*
-// @exclude      *://*.ecosia.org/*
-// @exclude      *://*.startpage.com/*
 // @exclude      *://*.wikipedia.org/*
 // @exclude      *://*.reddit.com/*
 // @exclude      *://*.instagram.com/*
 // @exclude      *://*.facebook.com/*
-// @exclude      *://*.whatsapp.com/*
 // @exclude      *://*.twitter.com/*
 // @exclude      *://*.x.com/*
 // @exclude      *://*.tiktok.com/*
 // @exclude      *://*.twitch.tv/*
-// @exclude      *://*.discord.com/*
-// @exclude      *://*.spotify.com/*
+// @exclude      *://*.github.com/*
+// @exclude      *://*.amazon.*/*
+// @exclude      *://*.ebay.*/*
 // @exclude      *://*.netflix.com/*
 // @exclude      *://*.primevideo.com/*
 // @exclude      *://*.disneyplus.com/*
 // @exclude      *://*.crunchyroll.com/*
-// @exclude      *://*.github.com/*
-// @exclude      *://*.stackoverflow.com/*
-// @exclude      *://*.amazon.*/*
-// @exclude      *://*.ebay.*/*
-// @exclude      *://*.kleinanzeigen.de/*
-// @exclude      *://*.paypal.*/*
-// @exclude      *://*.apple.com/*
-// @exclude      *://*.microsoft.com/*
-// @exclude      *://*.openai.com/*
-// @exclude      *://chatgpt.com/*
-// @exclude      *://claude.ai/*
 // @exclude      *://challenges.cloudflare.com/*
 // @exclude      *://*.challenges.cloudflare.com/*
 // @exclude      *://*.hcaptcha.com/*
@@ -121,7 +276,8 @@
     const FRAME_MSG_TYPE = 'ss-autoskip-player-active';
 
     const PORTAL_HOSTS = /(^|\.)s\.to$|(^|\.)serienstream\.(to|cx|sx)$/i;
-    const KNOWN_HOSTER_HOSTS = /(^|\.)(voe\.sx|voe-unblock\.com|voeunblock\d*\.com|voeunblk\.com|voe\.(bar|vin)|vidoza\.(net|org|co)|videzz\.net|vidmoly\.(net|me|to|biz)|filemoon\.(sx|to|in|wf|nl)|moonmov\.pro|bysezejataos\.com|doodstream\.com|dood\.(watch|to|li|wf|yt|so|pm|la|ws|sh)|d0000d\.com|d000d\.com|ds2play\.com|doods\.pro|luluvdo\.com|lulustream\.com|luluvid\.com|streamtape\.(com|to|net|xyz)|stape\.fun|strtape\.cloud|streamta\.pe|mixdrop\.(co|to|sx|bz|ag|ch)|upstream\.to|speedfiles\.net|bigwarp\.(io|pro)|gxplayer\.xyz|goodstream\.one|netu\.tv|hqq\.tv|waaw\.to|mp4upload\.com|supervideo\.(tv|cc)|sendvid\.com|vudeo\.(io|net|co)|dropload\.io|vidhide\.(com|pro|vip|pre))$/i;
+    const KNOWN_HOSTER_HOSTS = /(^|\.)(voe\.sx|voe-unblock\.com|voeunblock\d*\.com|voeunblk\.com|voe\.(bar|vin)|voe-network\.net|vidoza\.(net|org|co)|videzz\.net|vidmoly\.(net|me|to|biz)|filemoon\.(sx|to|in|wf|nl)|moonmov\.pro|bysezejataos\.com|bysebuho\.com|kerapoxy\.cc|f16px\.com|doodstream\.com|dood\.(watch|to|li|wf|yt|so|pm|la|ws|sh)|d0000d\.com|d000d\.com|d0o0d\.com|do7go\.com|myvidplay\.com|doodster\.com|d-s\.io|ds2play\.com|doods\.pro|luluvdo\.com|lulustream\.com|luluvid\.com|streamtape\.(com|to|net|xyz)|stape\.fun|strtape\.cloud|streamta\.pe|mixdrop\.(co|to|sx|bz|ag|ch)|upstream\.to|speedfiles\.net|bigwarp\.(io|pro)|gxplayer\.xyz|goodstream\.one|netu\.tv|hqq\.tv|waaw\.to|mp4upload\.com|supervideo\.(tv|cc)|sendvid\.com|vudeo\.(io|net|co)|dropload\.io|vidhide\.(com|pro|vip|pre))$/i;
+    const EMBED_PLAYER_PATH = /^\/(e|embed|embed-[a-z0-9_-]+|v|player)(\/|$|\?|\.)/i;
     const NON_STREAMING_HOSTS = /(^|\.)(google\.[a-z.]{2,6}|gstatic\.com|googleapis\.com|googleusercontent\.com|youtube\.com|youtube-nocookie\.com|youtu\.be|bing\.com|duckduckgo\.com|yahoo\.com|ecosia\.org|startpage\.com|brave\.com|wikipedia\.org|wikimedia\.org|reddit\.com|redd\.it|instagram\.com|facebook\.com|fb\.com|messenger\.com|whatsapp\.com|threads\.net|x\.com|twitter\.com|tiktok\.com|twitch\.tv|discord\.com|spotify\.com|netflix\.com|primevideo\.com|disneyplus\.com|crunchyroll\.com|max\.com|hulu\.com|apple\.com|icloud\.com|microsoft\.com|live\.com|office\.com|outlook\.com|github\.com|gitlab\.com|stackoverflow\.com|linkedin\.com|pinterest\.[a-z.]{2,6}|amazon\.[a-z.]{2,6}|ebay\.[a-z.]{2,6}|kleinanzeigen\.de|paypal\.[a-z.]{2,6}|openai\.com|chatgpt\.com|claude\.ai|notion\.so|figma\.com|slack\.com|zoom\.us|dropbox\.com)$/i;
     const CAPTCHA_HOSTS = /(challenges\.cloudflare\.com|hcaptcha\.com|recaptcha\.net|arkoselabs\.com|funcaptcha\.com|geetest\.com|ddos-guard\.net|friendlycaptcha\.com|turnstile)/i;
     const CAPTCHA_PATHS = /(\/cdn-cgi\/|challenge-platform|__cf_chl|\/recaptcha\/|\/captcha(\/|$|\?))/i;
@@ -320,26 +476,60 @@
         return isPortalHost(refHost) || isKnownHosterHost(refHost);
     }
 
-    function isLikelyEmbeddedHosterIframe() {
-        if (window === window.top) return false;
-        if (!isPlayerIframeContext()) return false;
-        const path = String(location.pathname || '');
-        return /^\/(e|embed|player|v|video|iframe|watch)\//i.test(path);
+    function isEmbedPlayerPath() {
+        try {
+            return EMBED_PLAYER_PATH.test(String(location.pathname || ''));
+        } catch (_) {
+            return false;
+        }
     }
 
-    function isAllowedStreamingContext() {
-        // Portal & bekannte Hoster sind immer erlaubt (auch wenn man z. B. über Google dorthin geklickt hat).
-        if (isPortalHost() || isKnownHosterHost()) return true;
+    let lastReportedMirrorHost = '';
+
+    function isAllowedStreamingContext(allowBridgeEmbed = false) {
+        // Portal (s.to / serienstream.*) ist immer erlaubt (auch wenn man z. B. über Google dorthin geklickt hat).
+        if (isPortalHost()) return true;
         // Google, YouTube, Suchmaschinen, Social/Shopping/Mail usw. sofort hart ausschließen.
         if (isNonStreamingHost()) return false;
         const refHost = getReferrerHost();
         // Ein iFrame, das in Google oder einer anderen ausgeschlossenen Seite eingebettet ist, niemals aktivieren.
         if (refHost && isNonStreamingHost(refHost)) return false;
-        // Rotierende unbekannte Hoster-Mirrors, die von s.to / serienstream.* oder einem bekannten Hoster geöffnet/eingebettet wurden:
+        // Bekannte SerienStream-Hoster aus der festen @match-Allowlist:
+        if (isKnownHosterHost()) return true;
+        // Rotierende Spiegeldomains, die von s.to / serienstream.* oder einem bekannten Hoster geöffnet/eingebettet wurden:
         if (hasStreamingReferrer()) return true;
-        // Eingebetteter Player-iFrame mit typischem Embed-Pfad (/e/, /embed/, /player/, /v/):
-        if (isLikelyEmbeddedHosterIframe()) return true;
+        // Rotierende Embed-Player-Mirrors (/e/, /embed/, /embed-*, /v/, /player/) mit unterdrücktem Referrer, wenn eine aktive SerienStream-Bridge vorliegt:
+        if ((allowBridgeEmbed || bridgeSeenFresh) && isEmbedPlayerPath()) return true;
         return false;
+    }
+
+    function detectPortalHosterIframes() {
+        if (!isPortalHost() || isCaptchaOrChallengePage()) return;
+        try {
+            const iframes = document.querySelectorAll('iframe[src]');
+            for (const frame of iframes) {
+                const src = String(frame.getAttribute('src') || frame.src || '').trim();
+                if (!src || src.startsWith('about:') || src.startsWith('javascript:')) continue;
+                let url;
+                try { url = new URL(src, location.href); } catch (_) { continue; }
+                if (!/^https?:$/i.test(url.protocol)) continue;
+                const host = url.hostname.toLowerCase();
+                if (!host || isPortalHost(host) || isKnownHosterHost(host)) continue;
+                if (CAPTCHA_HOSTS.test(host) || CAPTCHA_PATHS.test(url.pathname + url.search)) continue;
+                if (isNonStreamingHost(host)) continue;
+                const rect = frame.getBoundingClientRect ? frame.getBoundingClientRect() : null;
+                const inPlayerBox = Boolean(frame.closest && frame.closest('.inSiteWebStream, #player, [class*="player"], [id*="player"], [class*="stream"], [id*="stream"]'));
+                if (!inPlayerBox && (!rect || rect.width < 280 || rect.height < 160)) continue;
+                if (host !== lastReportedMirrorHost) {
+                    lastReportedMirrorHost = host;
+                    log('Unbekannter Hoster-Mirror auf SerienStream erkannt (ggf. in @match ergänzen):', host);
+                    if (statusLine && !hasActiveChildPlayer()) {
+                        setStatus(`Hinweis: Neuer Hoster-Mirror „${host}“ auf SerienStream erkannt – nicht in der festen @match-Liste.`);
+                    }
+                }
+                break;
+            }
+        } catch (_) { /* ignorieren */ }
     }
 
     function isValidImdb(value) {
@@ -3102,7 +3292,7 @@
         bindCaptchaWakeListeners();
 
         // Auf unbekannten kleinen Werbe-/Tracking-iFrames nicht dauerhaft pollen.
-        const isCandidateFrame = isPortalHost() || isKnownHosterHost() || hasStreamingReferrer() || isLikelyEmbeddedHosterIframe();
+        const isCandidateFrame = isPortalHost() || isKnownHosterHost() || hasStreamingReferrer();
         if (!isCandidateFrame) return;
 
         if (!isCaptchaNow) {
@@ -3182,7 +3372,7 @@
                 + (video.paused ? 0 : 50000);
             return score(b) - score(a);
         })[0];
-        if (isPortalHost() || isKnownHosterHost() || hasStreamingReferrer() || isLikelyEmbeddedHosterIframe()) {
+        if (isPortalHost() || isKnownHosterHost() || hasStreamingReferrer() || (bridgeSeenFresh && isEmbedPlayerPath())) {
             ensureToggleButton();
             attachVideo(best);
         }
@@ -3244,14 +3434,32 @@
     async function init() {
         if (initStarted || initRunning) return;
 
-        // Auf Google, YouTube, Suchmaschinen und fremden Websites sofort komplett beenden (0 Storage, 0 Timer, 0 UI!).
-        if (!isAllowedStreamingContext()) {
+        // Auf reinen Captcha-Domains/Pfaden sofort hart abbrechen (0 DOM-Eingriffe, 0 Timer).
+        if (isCaptchaHostOrPath()) {
             hideAllUi();
             return;
         }
 
-        // Auf reinen Captcha-Domains/Pfaden sofort hart abbrechen (0 DOM-Eingriffe, 0 Timer).
-        if (isCaptchaHostOrPath()) {
+        const portal = isPortalHost();
+        const knownHoster = isKnownHosterHost();
+        const streamingRef = hasStreamingReferrer();
+        const embedPath = isEmbedPlayerPath();
+        const refHost = getReferrerHost();
+
+        // Auf Google/YouTube/etc. (und iFrames darin) sofort ohne Storage/Timer abbrechen.
+        if (!portal && (isNonStreamingHost() || (refHost && isNonStreamingHost(refHost)))) {
+            hideAllUi();
+            return;
+        }
+
+        // Bei rotierenden Embed-Spiegeldomains ohne Referrer zuerst die SerienStream-Bridge prüfen.
+        let initialBridge = null;
+        if (!portal && !knownHoster && !streamingRef && embedPath) {
+            initialBridge = await readPortalContext();
+            bridgeSeenFresh = Boolean(initialBridge);
+        }
+
+        if (!isAllowedStreamingContext(Boolean(initialBridge))) {
             hideAllUi();
             return;
         }
@@ -3263,11 +3471,8 @@
             return;
         }
 
-        const portal = isPortalHost();
-        const knownHoster = isKnownHosterHost();
         const hasVideoNow = findVideos().length > 0;
-        const streamingRef = hasStreamingReferrer();
-        const canActivateHere = portal || knownHoster || streamingRef || hasVideoNow;
+        const canActivateHere = portal || knownHoster || streamingRef || Boolean(initialBridge) || hasVideoNow;
         if (!canActivateHere) {
             scheduleWakeAfterCaptcha(false);
             return;
@@ -3277,7 +3482,7 @@
         initRunning = true;
 
         try {
-            const bridge = portal ? null : await readPortalContext();
+            const bridge = portal ? null : (initialBridge || await readPortalContext());
             bridgeSeenFresh = Boolean(bridge);
 
             const [stored, storedHistory, storedWatched, storedSegCache, storedIdCache, pAutoLookup, pAutoSkip, pAutoRecap, pSnapZero, pAutoPreview, pAutoOutro, pAutoPost, pAutoResume, savedPos] = await Promise.all([
@@ -3357,6 +3562,7 @@
                 currentProfile = normalizeProfile(localContext.profile || database._lastProfile || '');
                 await publishPortalContext();
                 decoratePortalEpisodeLinks(true);
+                detectPortalHosterIframes();
                 if (!hasActiveChildPlayer()) ensureToggleButton();
                 if (prefAutoLookup && currentProfile) {
                     queryAllDatabases(false);
@@ -3385,7 +3591,7 @@
                 } else {
                     currentProfile = normalizeProfile(localContext.profile || database._lastProfile || '');
                 }
-                if (knownHoster || streamingRef || isLikelyEmbeddedHosterIframe()) {
+                if (knownHoster || streamingRef || (bridgeSeenFresh && embedPath)) {
                     notifyParentPlayerActive();
                     if (!hasActiveChildPlayer()) ensureToggleButton();
                 }
@@ -3403,6 +3609,7 @@
                 if (portal) {
                     publishPortalContext();
                     decoratePortalEpisodeLinks(true);
+                    detectPortalHosterIframes();
                 } else {
                     lastBridgeFingerprint = '';
                     syncFromPortalBridge();
@@ -3423,7 +3630,10 @@
                 }
                 resumeAfterCaptcha();
                 scanForVideo();
-                if (portal) publishPortalContext();
+                if (portal) {
+                    publishPortalContext();
+                    detectPortalHosterIframes();
+                }
                 if (hasActiveChildPlayer()) hideOwnUiForChildPlayer();
                 else if (uiActivated) ensureToggleButton();
             }, 180);
@@ -3442,6 +3652,7 @@
                 if (portal) {
                     publishPortalContext();
                     decoratePortalEpisodeLinks(false);
+                    detectPortalHosterIframes();
                 } else {
                     syncFromPortalBridge();
                     notifyParentPlayerActive();
